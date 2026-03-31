@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Using Fractions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0052a3;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-left: 4px solid #0066cc;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Multiplication Using Fractions</h1>
+
+        <div class="input-group">
+            <label>Fraction 1 - Numerator:</label>
+            <input type="number" id="num1" placeholder="Enter numerator">
+            <label>Fraction 1 - Denominator:</label>
+            <input type="number" id="den1" placeholder="Enter denominator">
+        </div>
+
+        <div class="input-group">
+            <label>Fraction 2 - Numerator:</label>
+            <input type="number" id="num2" placeholder="Enter numerator">
+            <label>Fraction 2 - Denominator:</label>
+            <input type="number" id="den2" placeholder="Enter denominator">
+        </div>
+
+        <button onclick="multiplyFractions()">Multiply Fractions</button>
+
+        <div class="result" id="resultBox">
+            <p id="resultText"></p>
+        </div>
+    </div>
+
+    <script>
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function multiplyFractions() {
+            const num1 = parseInt(document.getElementById('num1').value);
+            const den1 = parseInt(document.getElementById('den1').value);
+            const num2 = parseInt(document.getElementById('num2').value);
+            const den2 = parseInt(document.getElementById('den2').value);
+
+            if (!num1 || !den1 || !num2 || !den2 || den1 === 0 || den2 === 0) {
+                alert('Please enter valid fractions');
+                return;
+            }
+
+            const resultNum = num1 * num2;
+            const resultDen = den1 * den2;
+            const divisor = gcd(Math.abs(resultNum), Math.abs(resultDen));
+
+            const simplifiedNum = resultNum / divisor;
+            const simplifiedDen = resultDen / divisor;
+
+            const resultBox = document.getElementById('resultBox');
+            document.getElementById('resultText').innerHTML =
+                `${num1}/${den1} × ${num2}/${den2} = ${resultNum}/${resultDen} = <strong>${simplifiedNum}/${simplifiedDen}</strong>`;
+            resultBox.classList.add('show');
+        }
+    </script>
+</body>
+
+</html>
